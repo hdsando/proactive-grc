@@ -1,32 +1,43 @@
-# Proactive GRC
+# Proactive GRC | Suivi des actions d’audit
 
-**Gouvernance, risques et conformité | Projet en cadrage**
+À la date d’arrêté, qui relancer et quelles preuves vérifier ? Cette démonstration locale classe sept actions fictives. Un responsable qui déclare une action terminée doit encore fournir un justificatif et obtenir sa validation.
 
-Proactive GRC est un espace de travail pour structurer un projet de gouvernance, de gestion des risques et de conformité. La documentation initiale pose les questions à résoudre avant de choisir une architecture ou d'annoncer des fonctionnalités.
+[Jeu fictif](actions.csv) · [Rapport attendu](attendu.txt) · [Feuille de route](docs/ROADMAP.md)
 
-[Feuille de route proposée](docs/ROADMAP.md) · [Profil de l'auteur](https://github.com/hdsando)
+## Essayer en deux minutes
 
-## État du dépôt
+Télécharger les fichiers du dépôt dans un même dossier. Ouvrir un terminal dans ce dossier et lancer les commandes suivantes avec Python 3.9 ou supérieur. Sous Windows, remplacer au besoin `python3` par `py -3`. Aucun paquet à installer.
 
-Le dépôt contient ce cadrage documentaire et un fichier de présence. Il ne contient actuellement ni application, ni modèle de données, ni jeu de démonstration. Aucun résultat de test ou déploiement n'est annoncé.
+```sh
+python3 suivi.py
+python3 test_suivi.py
+python3 suivi.py --arrete 2026-12-23
+```
 
-## Objectifs proposés pour le cadrage
+Le premier rapport utilise la date fixe du 15 décembre 2026. Les tests comparent sa sortie à un résultat écrit à l’avance. La dernière commande montre comment A03 passe de « Sous sept jours » à un jour de retard si les états restent identiques.
 
-- Identifier un utilisateur principal et un problème GRC précis.
-- Définir les informations à suivre : risques, contrôles, constats ou actions.
-- Décrire le passage d'un constat à une action et les preuves de sa résolution.
-- Déterminer ce qu'une première démonstration doit permettre de vérifier.
+## Lire le rapport
 
-Ces points constituent une proposition de travail. Le périmètre métier et les fonctionnalités restent à définir.
+| Action | Décision au 15 décembre |
+|---|---|
+| A01 | Relancer la comptabilité pour les 14 jours de retard |
+| A02 à A04 | Traiter l’échéance du jour, anticiper les sept prochains jours, puis suivre les échéances ultérieures |
+| A05 | Demander le justificatif manquant, même si l’agence a déclaré la clôture |
+| A06 | Examiner la pièce P06 avant de valider |
+| A07 | Conserver la référence P07 avec la décision de validation |
 
-## Première démonstration visée
+Trois actions non validées sont en retard (A01, A05 et A06). La colonne de retard reste visible même quand une preuve est attendue. Pour A07, le tiret signifie que le retard historique ne peut pas être calculé sans date de validation.
 
-Un parcours court, sur des données synthétiques, avec des entrées, des sorties et des critères d'acceptation définis à l'avance. La [feuille de route](docs/ROADMAP.md) précise les décisions nécessaires pour y parvenir.
+## Reproduire un cas
 
-## Contribuer au cadrage
+Copier actions.csv sous un autre nom et utiliser `python3 suivi.py --fichier essai.csv`. Conserver l’en-tête et l’encodage UTF-8. Utiliser exclusivement des cas inventés.
 
-Une proposition utile décrit le problème, l'utilisateur concerné, un cas concret et le résultat attendu. [Ouvrir une discussion par issue](https://github.com/hdsando/proactive-grc/issues).
+- Chaque action a un identifiant unique, un responsable et une échéance au format AAAA-MM-JJ.
+- Les états admis sont `ouverte`, `declaree_close` et `validee`. Le dernier exige une référence de preuve.
+- Les jours sont calendaires. Le délai de sept jours est un choix illustratif configurable dans le code, sans portée réglementaire.
 
-## Installation
+Le script lit un instantané. Il ne vérifie ni la pièce elle-même, ni l’identité du valideur, ni l’historique des changements. Aucun fichier n’est transmis en réseau. Pour proposer un test, [ouvrir une issue](https://github.com/hdsando/proactive-grc/issues) avec la version Python, une ligne fictive, la date et les résultats attendu et observé.
 
-Il n'y a pas encore de logiciel à installer. Les instructions de lancement seront ajoutées avec la première implémentation.
+## English
+
+Run `python3 suivi.py` to review seven synthetic audit actions. An owner’s closure declaration stays pending until evidence is reviewed. Run `python3 test_suivi.py` to check the reference report, due-date boundaries and invalid input. This local prototype does not store approvals or verify evidence.
