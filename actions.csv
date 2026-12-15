@@ -1,0 +1,8 @@
+id,responsable,echeance,etat,preuve
+A01,Comptabilite,2026-12-01,ouverte,
+A02,Operations,2026-12-15,ouverte,
+A03,Controle,2026-12-22,ouverte,
+A04,Finance,2027-01-05,ouverte,
+A05,Agence,2026-12-10,declaree_close,
+A06,Risques,2026-12-07,declaree_close,P06
+A07,Reseau,2026-12-01,validee,P07
