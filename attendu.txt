@@ -1,0 +1,8 @@
+Action | Responsable | Suivi | Jours de retard
+A01 | Comptabilite | En retard | 14
+A02 | Operations | Échéance du jour | 0
+A03 | Controle | Sous sept jours | 0
+A04 | Finance | À venir | 0
+A05 | Agence | Preuve manquante | 5
+A06 | Risques | À vérifier | 8
+A07 | Reseau | Clôture validée | —

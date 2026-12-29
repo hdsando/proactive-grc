@@ -1,24 +1,20 @@
-# Feuille de route proposée
+# Suivi des actions | Feuille de route
 
-[Retour au projet](../README.md)
+[Retour à la démonstration](../README.md)
 
-Cette feuille de route décrit des étapes de cadrage. Elle n'annonce ni fonctionnalités livrées ni dates de livraison.
+## Périmètre du prototype
 
-| Étape | Livrable attendu | Critère de sortie proposé |
-| --- | --- | --- |
-| Définir le problème | Un utilisateur, une difficulté précise, un exemple | Le besoin et le périmètre sont compréhensibles sans démonstration orale |
-| Décrire le parcours | Entrées, étapes, sorties et responsabilités | Un scénario complet peut être suivi sur papier |
-| Définir les informations | Champs nécessaires, règles et droits d'accès | Chaque information est justifiée par le parcours |
-| Préparer un exemple | Données entièrement synthétiques et résultats attendus | Les résultats sont définis avant l'implémentation |
-| Construire une démonstration | Un seul parcours utilisable | Une autre personne peut le lancer avec la documentation |
-| Valider | Résultats de tests et limites | Les écarts sont consignés et le périmètre validé est explicite |
+Un auditeur prépare sa revue à partir d’un instantané CSV. Le responsable propose une clôture, puis un vérificateur examine la preuve. Le prototype affiche les états saisis. Il ne gère pas les habilitations.
 
-## Questions à trancher
+## Prochains contrôles à développer
 
-- Quel premier besoin : suivi des risques, tests de contrôles, constats d'audit ou plans d'action ?
-- Quel utilisateur prend quelle décision à partir des informations ?
-- Quel niveau de traçabilité est nécessaire ?
-- Quelles données peuvent être utilisées et qui peut y accéder ?
-- Quel résultat justifierait de poursuivre le développement ?
+| Priorité | Fonction | Critère d’acceptation |
+|---|---|---|
+| 1 | Historique des décisions | Une nouvelle décision conserve la précédente, l’auteur, la date et le motif |
+| 2 | Séparation des rôles | Le responsable d’une action ne peut valider sa propre clôture |
+| 3 | Reports d’échéance | Un report approuvé laisse visibles l’échéance initiale et la nouvelle date |
+| 4 | Revue des justificatifs | Un refus motivé renvoie l’action au responsable et conserve la trace de la pièce examinée |
 
-Le choix de la technologie et du mode d'hébergement dépendra de ces réponses.
+## Test utilisateur proposé
+
+Demander à un auditeur de retrouver les trois retards, de distinguer A05 de A06 et d’expliquer la ligne A07 sans aide orale. Consigner les difficultés et la version testée avec des données fictives. Aucun retour utilisateur n’est présumé.
